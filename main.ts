@@ -250,7 +250,12 @@ fillRect(lead.x, lead.y, lead.w, lead.h, PANEL);
 strokeRect(lead.x, lead.y, lead.w, lead.h, 3, INK);
 drawText("KYIV UNDER FIRE", lead.x + 20, lead.y + 16, 3, RED);
 drawTextCentered("RUSSIAN STRIKES HIT KYIV", 512, lead.y + 52, 6, INK);
-drawTextCentered("25 DEAD AS GERMAN EMBASSY DAMAGED", 512, lead.y + 106, 3, INK);
+// Death toll in red so the lead's human cost reads first at a glance.
+const sub = "25 DEAD AS GERMAN EMBASSY DAMAGED";
+const subLead = "25 DEAD";
+const subX = 512 - Math.floor(textWidth(sub, 3) / 2);
+drawText(subLead, subX, lead.y + 106, 3, RED);
+drawText(" AS GERMAN EMBASSY DAMAGED", subX + textWidth(subLead, 3), lead.y + 106, 3, INK);
 // Skyline + explosion, bottom of the panel
 const base = lead.y + lead.h - 14;
 const buildings: Array<[number, number, number]> = [
